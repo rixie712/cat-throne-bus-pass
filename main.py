@@ -1,28 +1,34 @@
-import os
+"""Punctuality versus a cat enthroned on a bus pass.
 
-# Punctuality, defeated by a cat sitting on a bus pass like royalty.
-LINE = (
-    "I was on time until my cat sat on my bus pass like it was a "
-    "heated throne and negotiated treats for its release."
+The whole entry is the negotiation in one line; this file only
+checks the tighter gate and hands the line to the judge.
+"""
+from pathlib import Path
+
+# Zesty gate: a stricter one hundred sixty characters.
+CAP = 160
+TICKET_OFFICE = Path("/output/entry.txt")
+
+PLEA = (
+    "I was on time until my cat sat on my bus pass like it was a heated throne "
+    "and negotiated treats for its release."
 )
 
 
-GATE = 160  # competition character limit; the cat negotiation must fit
+def plead() -> str:
+    """State the plea, provided the cat kept it inside the gate."""
+    if len(PLEA) > CAP:
+        raise ValueError(f"plea runs {len(PLEA)} chars; the gate allows {CAP}")
+    assert "cat" in PLEA, "the throne's occupant must be named"
+    return PLEA
 
 
-def entry_line():
-    """Return the one line, exactly as it goes to the judge."""
-    assert len(LINE) <= GATE, f"line is {len(LINE)} chars, gate is {GATE}"
-    return LINE
-
-
-def main():
-    """Write the line where the judge expects it."""
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as entry:
-        entry.write(entry_line())
-    print(entry_line())
+def board() -> None:
+    """Write the plea where the judge collects entries, then echo it."""
+    TICKET_OFFICE.parent.mkdir(parents=True, exist_ok=True)
+    TICKET_OFFICE.write_text(plead(), encoding="utf-8")
+    print(plead())
 
 
 if __name__ == "__main__":
-    main()
+    board()
