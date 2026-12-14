@@ -7,8 +7,12 @@ LINE = (
 )
 
 
+GATE = 160  # competition character limit; the cat negotiation must fit
+
+
 def entry_line():
     """Return the one line, exactly as it goes to the judge."""
+    assert len(LINE) <= GATE, f"line is {len(LINE)} chars, gate is {GATE}"
     return LINE
 
 
