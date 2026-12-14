@@ -1,9 +1,9 @@
 import os
 
-# Second pass: tightening the wording.
+# Punctuality, defeated by a cat sitting on a bus pass like royalty.
 LINE = (
     "I was on time until my cat sat on my bus pass like it was a "
-    "heated throne and negotiated treats for its release, honestly."
+    "heated throne and negotiated treats for its release."
 )
 
 
