@@ -1,8 +1,9 @@
 import os
 
-# First draft of the line.
+# Second pass: tightening the wording.
 LINE = (
-    "I was late because my cat sat on my bus pass."
+    "I was on time until my cat sat on my bus pass like it was a "
+    "heated throne and negotiated treats for its release, honestly."
 )
 
 
