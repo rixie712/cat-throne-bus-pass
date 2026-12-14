@@ -30,5 +30,10 @@ def board() -> None:
     print(plead())
 
 
+def plea_length() -> int:
+    """Report how much of the gate the cat negotiation actually uses."""
+    return len(plead())
+
+
 if __name__ == "__main__":
     board()
